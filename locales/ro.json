@@ -6,7 +6,9 @@
         "finish_payments": "Trebuie sa achiti de platit ratele, inainte de a putea vinde vehiculul...",
         "no_space_on_lot": "Din pacate, nu mai sunt spatii pentru a pune masina la vanzare!",
         "not_in_veh": "Nu esti intr-un vehicul!",
-        "not_for_sale": "Acest vehicul nu este de vanzare!"
+        "not_for_sale": "Acest vehicul nu este de vanzare!",
+        "invalid_price": "Introdu un pret valid",
+        "sale_failed": "Vanzarea nu a putut fi finalizata"
     },
     "menu": {
         "view_contract": "Vezi contractul",
@@ -20,6 +22,7 @@
     "success": {
         "sold_car_for_price": "Ai vandut vehiculul pentru suma de $%s",
         "car_up_for_sale": "Vehiculul tau a fost pus la vanzare! Pretul - $%s",
+        "listing_removed": "Anuntul tau a fost eliminat. Un vehicul cu acest numar este deja inregistrat.",
         "vehicle_bought": "Vehiculul a fost cumparat"
     },
     "info": {
@@ -33,6 +36,26 @@
         "are_you_sure": "Esti sigur(a) ca nu mai vrei sa vinzi acest vehicul?",
         "yes_no": "[~g~7~w~] - Da | [~r~8~w~] - Nu",
         "place_vehicle_for_sale": "[~g~E~w~] - Vanzare vehicul de la proprietar"
+    },
+    "ui": {
+        "seller_name": "Numele vânzătorului",
+        "bank_account": "Număr cont bancar",
+        "phone_number": "Număr de telefon",
+        "license_plate": "Număr de înmatriculare",
+        "description_sell": "Descrierea vehiculului, maximum 500 de caractere",
+        "description_buy": "Descrierea vehiculului",
+        "description_placeholder": "Introdu aici descrierea vehiculului tău",
+        "selling_price": "Preț de vânzare",
+        "price_placeholder": "Introdu prețul vehiculului",
+        "tax": "Taxă",
+        "dealer_cut": "Comisionul lui Mosely",
+        "total_yield": "Câștig total",
+        "vehicle_price": "Prețul vehiculului",
+        "sell": "Vinde",
+        "buy": "Cumpără",
+        "take_back": "Ia înapoi",
+        "price_required": "Prețul de vânzare este obligatoriu",
+        "price_not_number": "Prețul trebuie să fie doar o valoare numerică"
     },
     "charinfo": {
         "firstname": "Necunoscut",

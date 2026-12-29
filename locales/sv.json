@@ -4,11 +4,25 @@
         "vehicle_does_not_exist": "Fordonet existerar inte",
         "not_enough_money": "Du har inte tillräckligt med pengar",
         "finish_payments": "Du måste avsluta avbetalningen för fordonet innan du kan sälja det..",
-        "no_space_on_lot": "Det finns ingen plats för din bil på parkeringen!"
+        "no_space_on_lot": "Det finns ingen plats för din bil på parkeringen!",
+        "not_in_veh": "Du sitter inte i ett fordon!",
+        "not_for_sale": "Det här fordonet är INTE till salu!",
+        "invalid_price": "Ange ett giltigt pris",
+        "sale_failed": "Försäljningen kunde inte slutföras"
+    },
+    "menu": {
+        "view_contract": "Visa kontrakt",
+        "view_contract_int": "[E] Visa kontrakt",
+        "sell_vehicle": "Sälj fordon",
+        "sell_vehicle_help": "Sälj fordonet till andra medborgare!",
+        "sell_back": "Sälj tillbaka bilen!",
+        "sell_back_help": "Sälj tillbaka din bil direkt till ett lägre pris!",
+        "interaction": "[E] Sälj fordon"
     },
     "success": {
         "sold_car_for_price": "Du har sålt din bil för $%s",
         "car_up_for_sale": "Din bil har lagts ut till försäljning för $%s",
+        "listing_removed": "Din annons har tagits bort. Ett fordon med den här registreringsskylten är redan registrerat.",
         "vehicle_bought": "Fordon köpt"
     },
     "info": {
@@ -22,6 +36,26 @@
         "are_you_sure": "Är du säker på att du inte längre vill sälja fordonet?",
         "yes_no": "[~g~7~w~] - Ja | [~r~8~w~] - Nej",
         "place_vehicle_for_sale": "[~g~E~w~] - Sätt fordonet till försäljning av ägaren"
+    },
+    "ui": {
+        "seller_name": "Säljarens namn",
+        "bank_account": "Bankkontonummer",
+        "phone_number": "Telefonnummer",
+        "license_plate": "Fordonets registreringsnummer",
+        "description_sell": "Fordonsbeskrivning, högst 500 tecken",
+        "description_buy": "Fordonsbeskrivning",
+        "description_placeholder": "Skriv en beskrivning av ditt fordon här",
+        "selling_price": "Försäljningspris",
+        "price_placeholder": "Ange fordonets pris",
+        "tax": "Skatt",
+        "dealer_cut": "Moselys andel",
+        "total_yield": "Total intäkt",
+        "vehicle_price": "Fordonets pris",
+        "sell": "Sälj",
+        "buy": "Köp",
+        "take_back": "Ta tillbaka",
+        "price_required": "Försäljningspris krävs",
+        "price_not_number": "Priset får endast vara ett tal"
     },
     "charinfo": {
         "firstname": "Inte",

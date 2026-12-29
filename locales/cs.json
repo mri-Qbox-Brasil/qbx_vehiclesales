@@ -6,7 +6,9 @@
         "finish_payments": "Musíte nejprve zaplatit toto vozidlo, než ho můžete prodat..",
         "no_space_on_lot": "Na pozemku není místo pro váš vůz!",
         "not_in_veh": "Nejste ve vozidle!",
-        "not_for_sale": "Toto vozidlo NENÍ na prodej!"
+        "not_for_sale": "Toto vozidlo NENÍ na prodej!",
+        "invalid_price": "Zadejte platnou cenu",
+        "sale_failed": "Prodej se nepodařilo dokončit"
     },
     "menu": {
         "view_contract": "Zobrazit Smlouvu",
@@ -20,6 +22,7 @@
     "success": {
         "sold_car_for_price": "Prodali jste své auto za $%s",
         "car_up_for_sale": "Vaše auto bylo nabídnuto k prodeji! Cena - $%s",
+        "listing_removed": "Vaše nabídka byla odstraněna. Vozidlo s touto SPZ je již registrované.",
         "vehicle_bought": "Vozidlo Zakoupeno"
     },
     "info": {
@@ -33,6 +36,26 @@
         "are_you_sure": "Jste si jisti, že své vozidlo již nechcete prodat?",
         "yes_no": "[~g~7~w~] - Ano | [~r~8~w~] - Ne",
         "place_vehicle_for_sale": "[~g~E~w~] - Umístit vozidlo na prodej od majitele"
+    },
+    "ui": {
+        "seller_name": "Jméno prodejce",
+        "bank_account": "Číslo bankovního účtu",
+        "phone_number": "Telefonní číslo",
+        "license_plate": "Registrační značka vozidla",
+        "description_sell": "Popis vozidla, maximálně 500 znaků",
+        "description_buy": "Popis vozidla",
+        "description_placeholder": "Zde zadejte popis vozidla",
+        "selling_price": "Prodejní cena",
+        "price_placeholder": "Zadejte cenu vozidla",
+        "tax": "Daň",
+        "dealer_cut": "Podíl pro Mosely",
+        "total_yield": "Celkový výnos",
+        "vehicle_price": "Cena vozidla",
+        "sell": "Prodat",
+        "buy": "Koupit",
+        "take_back": "Vzít zpět",
+        "price_required": "Je vyžadována prodejní cena",
+        "price_not_number": "Cena musí být pouze číslo"
     },
     "charinfo": {
         "firstname": "neznámé",

@@ -6,7 +6,9 @@
     "finish_payments": "Bu aracı satmadan önce borçlarını ödemelisin.",
     "no_space_on_lot": "Otoparkta araban için yer yok!",
     "not_in_veh": "Araçta değilsin!",
-    "not_for_sale": "Bu araç satışa sunulmamış!"
+    "not_for_sale": "Bu araç satışa sunulmamış!",
+    "invalid_price": "Geçerli bir fiyat gir.",
+    "sale_failed": "Satış tamamlanamadı."
   },
   "menu": {
     "view_contract": "Sözleşmeyi Görüntüle",
@@ -20,6 +22,7 @@
   "success": {
     "sold_car_for_price": "Arabanı $%s karşılığında sattın.",
     "car_up_for_sale": "Araban satışa sunuldu! Fiyat - $%s",
+    "listing_removed": "İlanın kaldırıldı. Bu plakaya sahip bir araç zaten kayıtlı.",
     "vehicle_bought": "Araç Satın Alındı"
   },
   "info": {
@@ -33,6 +36,26 @@
     "are_you_sure": "Aracını satmayı artık istemediğinden emin misin?",
     "yes_no": "[~g~7~w~] - Evet | [~r~8~w~] - Hayır",
     "place_vehicle_for_sale": "[~g~E~w~] - Aracı Sahibinden Satışa Koy"
+  },
+  "ui": {
+    "seller_name": "Satıcının adı",
+    "bank_account": "Banka hesap numarası",
+    "phone_number": "Telefon numarası",
+    "license_plate": "Araç plakası",
+    "description_sell": "Araç açıklaması, en fazla 500 karakter",
+    "description_buy": "Araç açıklaması",
+    "description_placeholder": "Araç açıklamasını buraya yazın",
+    "selling_price": "Satış fiyatı",
+    "price_placeholder": "Araç fiyatını girin",
+    "tax": "Vergi",
+    "dealer_cut": "Mosely'nin payı",
+    "total_yield": "Toplam kazanç",
+    "vehicle_price": "Araç fiyatı",
+    "sell": "Sat",
+    "buy": "Satın al",
+    "take_back": "Geri al",
+    "price_required": "Satış fiyatı gerekli",
+    "price_not_number": "Fiyat yalnızca sayısal bir değer olmalıdır"
   },
   "charinfo": {
     "firstname": "Bilinmiyor",

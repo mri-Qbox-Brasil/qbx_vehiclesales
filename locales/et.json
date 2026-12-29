@@ -4,11 +4,25 @@
         "vehicle_does_not_exist": "Sõidukit ei eksisteeri",
         "not_enough_money": "Sul ei ole piisavalt raha",
         "finish_payments": "Peate lõpetama selle sõiduki tasumise, enne kui saate selle müüa.",
-        "no_space_on_lot": "Krundil pole teie auto jaoks ruumi!"
+        "no_space_on_lot": "Krundil pole teie auto jaoks ruumi!",
+        "not_in_veh": "Te ei ole sõidukis!",
+        "not_for_sale": "See sõiduk EI ole müügiks!",
+        "invalid_price": "Sisesta kehtiv hind",
+        "sale_failed": "Müüki ei õnnestunud lõpule viia"
+    },
+    "menu": {
+        "view_contract": "Vaata lepingut",
+        "view_contract_int": "[E] Vaata lepingut",
+        "sell_vehicle": "Müü sõiduk",
+        "sell_vehicle_help": "Müüge sõiduk kaaskodanikele!",
+        "sell_back": "Müü auto tagasi!",
+        "sell_back_help": "Müüge oma auto kohe alandatud hinnaga tagasi!",
+        "interaction": "[E] Müü sõiduk"
     },
     "success": {
         "sold_car_for_price": "Olete müünud oma auto hinnaga $%s",
         "car_up_for_sale": "Teie auto on müüki pandud! Hind – %s $",
+        "listing_removed": "Teie kuulutus eemaldati. Selle numbrimärgiga sõiduk on juba registreeritud.",
         "vehicle_bought": "Sõiduk ostetud"
     },
     "info": {
@@ -22,6 +36,26 @@
         "are_you_sure": "Kas olete kindel, et ei soovi enam oma sõidukit müüa?",
         "yes_no": "[~g~7~w~] – jah | [~r~8~w~] – Ei",
         "place_vehicle_for_sale": "[~g~E~w~] – sõiduki müük omaniku poolt"
+    },
+    "ui": {
+        "seller_name": "Müüja nimi",
+        "bank_account": "Pangakonto number",
+        "phone_number": "Telefoninumber",
+        "license_plate": "Sõiduki registreerimisnumber",
+        "description_sell": "Sõiduki kirjeldus, kuni 500 tähemärki",
+        "description_buy": "Sõiduki kirjeldus",
+        "description_placeholder": "Sisesta siia sõiduki kirjeldus",
+        "selling_price": "Müügihind",
+        "price_placeholder": "Sisesta sõiduki hind",
+        "tax": "Maks",
+        "dealer_cut": "Mosely osa",
+        "total_yield": "Kogutulu",
+        "vehicle_price": "Sõiduki hind",
+        "sell": "Müü",
+        "buy": "Osta",
+        "take_back": "Võta tagasi",
+        "price_required": "Müügihind on kohustuslik",
+        "price_not_number": "Hind peab olema ainult arv"
     },
     "charinfo": {
         "firstname": "mitte",

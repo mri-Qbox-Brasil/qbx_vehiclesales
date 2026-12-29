@@ -6,7 +6,9 @@
         "finish_payments": "売却する前にこの車のローンを完済する必要があります..",
         "no_space_on_lot": "駐車場にスペースがありません！",
         "not_in_veh": "車両に乗っていません！",
-        "not_for_sale": "この車両は売り物ではありません！"
+        "not_for_sale": "この車両は売り物ではありません！",
+        "invalid_price": "有効な価格を入力してください",
+        "sale_failed": "売買を完了できませんでした"
     },
     "menu": {
         "view_contract": "契約書を見る",
@@ -20,6 +22,7 @@
     "success": {
         "sold_car_for_price": "車を $%s で売りました",
         "car_up_for_sale": "車が販売に出されました！価格 - $%s",
+        "listing_removed": "出品を取り消しました。このナンバープレートの車両はすでに登録されています。",
         "vehicle_bought": "車両を購入しました"
     },
     "info": {
@@ -33,6 +36,26 @@
         "are_you_sure": "本当に車両の販売を取り消しますか？",
         "yes_no": "[~g~7~w~] - はい | [~r~8~w~] - いいえ",
         "place_vehicle_for_sale": "[~g~E~w~] - 車両を個人出品する"
+    },
+    "ui": {
+        "seller_name": "販売者名",
+        "bank_account": "銀行口座番号",
+        "phone_number": "電話番号",
+        "license_plate": "車両ナンバー",
+        "description_sell": "車両の説明（最大500文字）",
+        "description_buy": "車両の説明",
+        "description_placeholder": "車両の説明を入力してください",
+        "selling_price": "販売価格",
+        "price_placeholder": "車両価格を入力",
+        "tax": "税金",
+        "dealer_cut": "モーズリーの取り分",
+        "total_yield": "受取合計",
+        "vehicle_price": "車両価格",
+        "sell": "売る",
+        "buy": "購入する",
+        "take_back": "引き取る",
+        "price_required": "販売価格を入力してください",
+        "price_not_number": "価格は数値のみ入力してください"
     },
     "charinfo": {
         "firstname": "不明",

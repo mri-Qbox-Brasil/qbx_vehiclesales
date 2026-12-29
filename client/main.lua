@@ -8,11 +8,16 @@ local occasionVehicles = {}
 local function spawnOccasionsVehicles(vehicles)
     if zone then
         local oSlot = config.zones[zone].vehicleSpots
-        if not occasionVehicles[zone] then occasionVehicles[zone] = {} end
+        occasionVehicles[zone] = {}
         if vehicles then
             for i = 1, #vehicles, 1 do
                 local model = joaat(vehicles[i].model)
-                lib.requestModel(model)
+                local loaded, loadError = pcall(lib.requestModel, model)
+                if not loaded then
+                    lib.print.error(loadError)
+                    goto continue
+                end
+
                 occasionVehicles[zone][i] = {
                     car = CreateVehicle(model, oSlot[i].x, oSlot[i].y, oSlot[i].z, false, false),
                     loc = vector3(oSlot[i].x, oSlot[i].y, oSlot[i].z),
@@ -25,7 +30,8 @@ local function spawnOccasionsVehicles(vehicles)
                     mods = vehicles[i].mods
                 }
 
-                lib.setVehicleProperties(occasionVehicles[zone][i].car, json.decode(vehicles[i].mods))
+                local success, err = pcall(lib.setVehicleProperties, occasionVehicles[zone][i].car, json.decode(vehicles[i].mods))
+                if not success then lib.print.error(err) end
 
                 SetModelAsNoLongerNeeded(model)
                 SetVehicleOnGroundProperly(occasionVehicles[zone][i].car)
@@ -47,6 +53,8 @@ local function spawnOccasionsVehicles(vehicles)
                         }
                     })
                 end
+
+                ::continue::
             end
         end
     end
@@ -69,10 +77,36 @@ local function despawnOccasionsVehicles()
     table.wipe(entityZones)
 end
 
+local function getUiLabels()
+    return {
+        sellerName = locale('ui.seller_name'),
+        bankAccount = locale('ui.bank_account'),
+        phoneNumber = locale('ui.phone_number'),
+        licensePlate = locale('ui.license_plate'),
+        vehicleModel = locale('ui.vehicle_model'),
+        descriptionSell = locale('ui.description_sell'),
+        descriptionBuy = locale('ui.description_buy'),
+        descriptionPlaceholder = locale('ui.description_placeholder'),
+        sellingPrice = locale('ui.selling_price'),
+        pricePlaceholder = locale('ui.price_placeholder'),
+        tax = locale('ui.tax'),
+        dealerCut = locale('ui.dealer_cut'),
+        totalYield = locale('ui.total_yield'),
+        vehiclePrice = locale('ui.vehicle_price'),
+        sell = locale('ui.sell'),
+        buy = locale('ui.buy'),
+        takeBack = locale('ui.take_back'),
+        priceRequired = locale('ui.price_required'),
+        priceNotNumber = locale('ui.price_not_number')
+    }
+end
+
 local function openSellContract(bool)
     SetNuiFocus(bool, bool)
     SendNUIMessage({
         action = 'sellVehicle',
+        design = config.uiDesign,
+        labels = getUiLabels(),
         showTakeBackOption = false,
         bizName = config.zones[zone].businessName,
         sellerData = {
@@ -89,6 +123,8 @@ local function openBuyContract(sellerData, vehicleData)
     SetNuiFocus(true, true)
     SendNUIMessage({
         action = 'buyVehicle',
+        design = config.uiDesign,
+        labels = getUiLabels(),
         showTakeBackOption = sellerData.charinfo.firstname == QBX.PlayerData.charinfo.firstname and sellerData.charinfo.lastname == QBX.PlayerData.charinfo.lastname,
         bizName = config.zones[zone].businessName,
         sellerData = {
@@ -106,15 +142,13 @@ local function openBuyContract(sellerData, vehicleData)
     })
 end
 
-local function sellVehicleWait(price)
+RegisterNetEvent('qbx_vehiclesales:client:vehicleListed', function(price)
     DoScreenFadeOut(250)
-    Wait(250)
-    DeleteVehicle(cache.vehicle)
-    Wait(1500)
+    Wait(1750)
     DoScreenFadeIn(250)
     exports.qbx_core:Notify((locale('success.car_up_for_sale'):format(price)), 'success')
     PlaySound(-1, 'SELECT', 'HUD_FRONTEND_DEFAULT_SOUNDSET', false, 0, true)
-end
+end)
 
 local function sellData(data, model)
     local dataReturning = lib.callback.await('qb-vehiclesales:server:CheckModelName', false, model)
@@ -125,7 +159,6 @@ local function sellData(data, model)
     vehicleData.mods = lib.getVehicleProperties(vehicleData.ent)
     vehicleData.desc = data.desc
     TriggerServerEvent('qb-occasions:server:sellVehicle', data.price, vehicleData)
-    sellVehicleWait(data.price)
 end
 
 local function createZones()
@@ -194,7 +227,7 @@ end)
 RegisterNetEvent('qb-occasions:client:BuyFinished', function(vehData)
     DoScreenFadeOut(250)
     Wait(500)
-    local netId = lib.callback.await('qbx_vehiclesales:server:spawnVehicle', false, vehData, config.zones[zone].buyVehicle, false)
+    local netId = lib.callback.await('qbx_vehiclesales:server:spawnVehicle', false, vehData, config.zones[zone].buyVehicle)
     local timeout = 100
     while not NetworkDoesEntityExistWithNetworkId(netId) and timeout > 0 do
         Wait(10)
@@ -210,30 +243,13 @@ RegisterNetEvent('qb-occasions:client:BuyFinished', function(vehData)
 end)
 
 AddEventHandler('qb-occasions:client:SellBackCar', function()
-    if cache.vehicle then
-        local vehicleData = {}
-        vehicleData.model = GetEntityModel(cache.vehicle)
-        vehicleData.plate = GetVehicleNumberPlateText(cache.vehicle)
-        local owned, balance = lib.callback.await('qbx_vehiclesales:server:checkVehicleOwner', false, vehicleData.plate)
-        if owned then
-            if balance < 1 then
-                TriggerServerEvent('qb-occasions:server:sellVehicleBack', vehicleData)
-                DeleteVehicle(cache.vehicle)
-            else
-                exports.qbx_core:Notify(locale('error.finish_payments'), 'error', 3500)
-            end
-        else
-            exports.qbx_core:Notify(locale('error.not_your_vehicle'), 'error', 3500)
-        end
-    else
-        exports.qbx_core:Notify(locale('error.not_in_veh'), 'error', 4500)
-    end
+    TriggerServerEvent('qb-occasions:server:sellVehicleBack')
 end)
 
 RegisterNetEvent('qb-occasions:client:ReturnOwnedVehicle', function(vehData)
     DoScreenFadeOut(250)
     Wait(500)
-    local netId = lib.callback.await('qbx_vehiclesales:server:spawnVehicle', false, vehData, config.zones[zone].buyVehicle, false)
+    local netId = lib.callback.await('qbx_vehiclesales:server:spawnVehicle', false, vehData, config.zones[zone].buyVehicle)
     local timeout = 100
     while not NetworkDoesEntityExistWithNetworkId(netId) and timeout > 0 do
         Wait(10)

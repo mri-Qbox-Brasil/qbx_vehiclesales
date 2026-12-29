@@ -6,7 +6,9 @@
         "finish_payments": "Sie müssen dieses Fahrzeug abbezahlen, bevor Sie es verkaufen können.",
         "no_space_on_lot": "Es gibt keinen Platz für Ihr Auto auf dem Parkplatz!",
         "not_in_veh": "Sie befinden sich nicht in einem Fahrzeug!",
-        "not_for_sale": "Dieses Fahrzeug steht nicht zum verkauf!"
+        "not_for_sale": "Dieses Fahrzeug steht nicht zum verkauf!",
+        "invalid_price": "Geben Sie einen gültigen Preis ein",
+        "sale_failed": "Der Verkauf konnte nicht abgeschlossen werden"
     },
     "menu": {
         "view_contract": "Vertrag ansehen",
@@ -20,6 +22,7 @@
     "success": {
         "sold_car_for_price": "Sie haben Ihr Auto verkauft für $%s",
         "car_up_for_sale": "Ihr Auto ist zum Verkauf angeboten worden! Preis - $%s",
+        "listing_removed": "Ihr Angebot wurde entfernt. Ein Fahrzeug mit diesem Kennzeichen ist bereits registriert.",
         "vehicle_bought": "Gekauftes Fahrzeug"
     },
     "info": {
@@ -33,6 +36,26 @@
         "are_you_sure": "Sind Sie sicher, dass Sie Ihr Fahrzeug nicht mehr verkaufen wollen?",
         "yes_no": "[~g~7~w~] - Ja | [~r~8~w~] - Nein",
         "place_vehicle_for_sale": "[~g~E~w~] - Platziere Fahrzeug zum Verkauf"
+    },
+    "ui": {
+        "seller_name": "Name des Verkäufers",
+        "bank_account": "Kontonummer",
+        "phone_number": "Telefonnummer",
+        "license_plate": "Kennzeichen des Fahrzeugs",
+        "description_sell": "Fahrzeugbeschreibung, maximal 500 Zeichen",
+        "description_buy": "Fahrzeugbeschreibung",
+        "description_placeholder": "Fahrzeugbeschreibung hier eingeben",
+        "selling_price": "Verkaufspreis",
+        "price_placeholder": "Fahrzeugpreis eingeben",
+        "tax": "Steuer",
+        "dealer_cut": "Anteil von Mosely",
+        "total_yield": "Gesamterlös",
+        "vehicle_price": "Fahrzeugpreis",
+        "sell": "Verkaufen",
+        "buy": "Kaufen",
+        "take_back": "Zurücknehmen",
+        "price_required": "Verkaufspreis erforderlich",
+        "price_not_number": "Der Preis darf nur eine Zahl sein"
     },
     "charinfo": {
         "firstname": "Vorname",

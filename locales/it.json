@@ -4,11 +4,25 @@
         "vehicle_does_not_exist": "Il veicolo non esiste",
         "not_enough_money": "Non hai abbastanza soldi",
         "finish_payments": "Devi finire di pagare questo veicolo, prima di poterlo vendere..",
-        "no_space_on_lot": "Non c'è spazio per la vostra auto sul lotto!"
+        "no_space_on_lot": "Non c'è spazio per la vostra auto sul lotto!",
+        "not_in_veh": "Non sei in un veicolo!",
+        "not_for_sale": "Questo veicolo NON è in vendita!",
+        "invalid_price": "Inserisci un prezzo valido",
+        "sale_failed": "Non è stato possibile completare la vendita"
+    },
+    "menu": {
+        "view_contract": "Visualizza contratto",
+        "view_contract_int": "[E] Visualizza contratto",
+        "sell_vehicle": "Vendi veicolo",
+        "sell_vehicle_help": "Vendi il veicolo ad altri cittadini!",
+        "sell_back": "Rivendi l'auto!",
+        "sell_back_help": "Rivendi subito la tua auto a un prezzo ridotto!",
+        "interaction": "[E] Vendi veicolo"
     },
     "success": {
         "sold_car_for_price": "Hai venduto la tua auto per $%s",
         "car_up_for_sale": "La tua auto è stata messa in vendita! Prezzo - $%s",
+        "listing_removed": "Il tuo annuncio è stato rimosso. Un veicolo con questa targa è già registrato.",
         "vehicle_bought": "Veicolo Acquistato"
     },
     "info": {
@@ -22,6 +36,26 @@
         "are_you_sure": "Sei sicuro di non voler più vendere il tuo veicolo?",
         "yes_no": "[~g~7~w~] - Si | [~r~8~w~] - No",
         "place_vehicle_for_sale": "[~g~E~w~] - Metti veicolo in vendita"
+    },
+    "ui": {
+        "seller_name": "Nome del venditore",
+        "bank_account": "Numero di conto bancario",
+        "phone_number": "Numero di telefono",
+        "license_plate": "Targa del veicolo",
+        "description_sell": "Descrizione del veicolo, massimo 500 caratteri",
+        "description_buy": "Descrizione del veicolo",
+        "description_placeholder": "Inserisci qui la descrizione del tuo veicolo",
+        "selling_price": "Prezzo di vendita",
+        "price_placeholder": "Inserisci il prezzo del veicolo",
+        "tax": "Tasse",
+        "dealer_cut": "Commissione di Mosely",
+        "total_yield": "Ricavo totale",
+        "vehicle_price": "Prezzo del veicolo",
+        "sell": "Vendi",
+        "buy": "Compra",
+        "take_back": "Riprendi",
+        "price_required": "Il prezzo di vendita è obbligatorio",
+        "price_not_number": "Il prezzo deve essere solo un valore numerico"
     },
     "charinfo": {
         "firstname": "non",

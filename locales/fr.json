@@ -4,11 +4,25 @@
         "vehicle_does_not_exist": "Le véhicule n'existe pas",
         "not_enough_money": "Vous n'avez pas assez d'argent",
         "finish_payments": "Vous devez finir de financer le véhicule avant de pouvoir le vendre..",
-        "no_space_on_lot": "Il n'y a plus de place pour votre véhicule!"
+        "no_space_on_lot": "Il n'y a plus de place pour votre véhicule!",
+        "not_in_veh": "Vous n'êtes pas dans un véhicule!",
+        "not_for_sale": "Ce véhicule n'est PAS à vendre!",
+        "invalid_price": "Entrez un prix valide",
+        "sale_failed": "La vente n'a pas pu être finalisée"
+    },
+    "menu": {
+        "view_contract": "Voir le contrat",
+        "view_contract_int": "[E] Voir le contrat",
+        "sell_vehicle": "Vendre le véhicule",
+        "sell_vehicle_help": "Vendez votre véhicule à d'autres citoyens!",
+        "sell_back": "Revendre la voiture!",
+        "sell_back_help": "Revendez immédiatement votre voiture à prix réduit!",
+        "interaction": "[E] Vendre le véhicule"
     },
     "success": {
         "sold_car_for_price": "Vous avez vendu votre véhicule pour: $%s",
         "car_up_for_sale": "Votre véhicule a été mis en vente! Prix - $%s",
+        "listing_removed": "Votre annonce a été retirée. Un véhicule avec cette plaque est déjà enregistré.",
         "vehicle_bought": "Véhicule acheté !"
     },
     "info": {
@@ -22,6 +36,26 @@
         "are_you_sure": "Êtes vous sûr de ne plus vouloir vendre le véhicule?",
         "yes_no": "[~g~7~w~] - Oui | [~r~8~w~] - Non",
         "place_vehicle_for_sale": "[~g~E~w~] - Placer le vehicule en vente"
+    },
+    "ui": {
+        "seller_name": "Nom du vendeur",
+        "bank_account": "Numéro de compte bancaire",
+        "phone_number": "Numéro de téléphone",
+        "license_plate": "Plaque d'immatriculation du véhicule",
+        "description_sell": "Description du véhicule, 500 caractères maximum",
+        "description_buy": "Description du véhicule",
+        "description_placeholder": "Saisissez ici la description de votre véhicule",
+        "selling_price": "Prix de vente",
+        "price_placeholder": "Saisissez le prix du véhicule",
+        "tax": "Taxe",
+        "dealer_cut": "Commission de Mosely",
+        "total_yield": "Gain total",
+        "vehicle_price": "Prix du véhicule",
+        "sell": "Vendre",
+        "buy": "Acheter",
+        "take_back": "Reprendre",
+        "price_required": "Un prix de vente est requis",
+        "price_not_number": "Le prix doit être une valeur numérique"
     },
     "charinfo": {
         "firstname": "Pas",

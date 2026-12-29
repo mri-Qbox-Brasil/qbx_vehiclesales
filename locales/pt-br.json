@@ -6,7 +6,9 @@
         "finish_payments": "Você deve terminar de pagar este veículo antes de poder vendê-lo..",
         "no_space_on_lot": "Não há espaço para o seu carro no terreno!",
         "not_in_veh": "Você não está em um veículo!",
-        "not_for_sale": "Este veículo NÃO está à venda!"
+        "not_for_sale": "Este veículo NÃO está à venda!",
+        "invalid_price": "Insira um preço válido",
+        "sale_failed": "Não foi possível concluir a venda"
     },
     "menu": {
         "view_contract": "Ver Contrato",
@@ -20,6 +22,7 @@
     "success": {
         "sold_car_for_price": "Você vendeu seu carro por $%s",
         "car_up_for_sale": "Seu carro foi colocado à venda! Preço - $%s",
+        "listing_removed": "Seu anúncio foi removido. Já existe um veículo registrado com esta placa.",
         "vehicle_bought": "Veículo Comprado"
     },
     "info": {
@@ -33,6 +36,27 @@
         "are_you_sure": "Você tem certeza de que não quer mais vender seu veículo?",
         "yes_no": "[~g~7~w~] - Sim | [~r~8~w~] - Não",
         "place_vehicle_for_sale": "[~g~E~w~] - Colocar Veículo À Venda Por Proprietário"
+    },
+    "ui": {
+        "seller_name": "Nome do vendedor",
+        "bank_account": "Número da conta bancária",
+        "phone_number": "Número de telefone",
+        "license_plate": "Placa do veículo",
+        "vehicle_model": "Modelo",
+        "description_sell": "Descrição do veículo, máximo de 500 caracteres",
+        "description_buy": "Descrição do veículo",
+        "description_placeholder": "Digite aqui a descrição do seu veículo",
+        "selling_price": "Preço de venda",
+        "price_placeholder": "Digite o preço do veículo",
+        "tax": "Imposto",
+        "dealer_cut": "Comissão da loja",
+        "total_yield": "Ganho total",
+        "vehicle_price": "Preço do veículo",
+        "sell": "Vender",
+        "buy": "Comprar",
+        "take_back": "Pegar de volta",
+        "price_required": "O preço de venda é obrigatório",
+        "price_not_number": "O preço deve ser apenas um valor numérico"
     },
     "charinfo": {
         "firstname": "não",

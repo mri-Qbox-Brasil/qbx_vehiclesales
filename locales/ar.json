@@ -4,11 +4,25 @@
         "vehicle_does_not_exist": "السيارة غير موجودة",
         "not_enough_money": "ليس لديك ما يكفي من المال",
         "finish_payments": "يجب عليك إنهاء سداد هذه السيارة قبل بيعها",
-        "no_space_on_lot": "لا توجد مساحة لسيارتك"
+        "no_space_on_lot": "لا توجد مساحة لسيارتك",
+        "not_in_veh": "أنت لست في سيارة!",
+        "not_for_sale": "هذه السيارة ليست للبيع!",
+        "invalid_price": "أدخل سعرًا صالحًا",
+        "sale_failed": "تعذر إتمام عملية البيع"
+    },
+    "menu": {
+        "view_contract": "عرض العقد",
+        "view_contract_int": "[E] عرض العقد",
+        "sell_vehicle": "بيع السيارة",
+        "sell_vehicle_help": "بع سيارتك لمواطنين آخرين!",
+        "sell_back": "بيع السيارة للمعرض!",
+        "sell_back_help": "بع سيارتك للمعرض فورًا بسعر مخفض!",
+        "interaction": "[E] بيع السيارة"
     },
     "success": {
         "sold_car_for_price": "$%s لقد قمت ببيع سيارتك مقابل",
         "car_up_for_sale": "$%s سيارتك معروضة للبيع مقابل",
+        "listing_removed": "تمت إزالة إعلانك. توجد بالفعل مركبة مسجلة بلوحة الأرقام هذه.",
         "vehicle_bought": "السيارة تم شراؤها"
     },
     "info": {
@@ -22,6 +36,26 @@
         "are_you_sure": "؟ﻚﺗﺭﺎﻴﺳ ﻊﻴﺑ ﻲﻓ ﺐﻏﺮﺗ ﺪﻌﺗ ﻢﻟ ﻚﻧﺃ ﺪﻛﺄﺘﻣ ﺖﻧﺃ ﻞﻫ",
         "yes_no": "[~g~7~w~] - ﻢﻌﻧ | [~r~8~w~] - ﻻ",
         "place_vehicle_for_sale": "[~g~E~w~] - ﻊﻴﺒﻠﻟ ﺓﺭﺎﻴﺴﻟﺍ ﻊﺿﻭ"
+    },
+    "ui": {
+        "seller_name": "اسم البائع",
+        "bank_account": "رقم الحساب البنكي",
+        "phone_number": "رقم الهاتف",
+        "license_plate": "لوحة المركبة",
+        "description_sell": "وصف المركبة، 500 حرف كحد أقصى",
+        "description_buy": "وصف المركبة",
+        "description_placeholder": "أدخل وصف مركبتك هنا",
+        "selling_price": "سعر البيع",
+        "price_placeholder": "أدخل سعر المركبة",
+        "tax": "الضريبة",
+        "dealer_cut": "حصة موزلي",
+        "total_yield": "صافي العائد",
+        "vehicle_price": "سعر المركبة",
+        "sell": "بيع",
+        "buy": "شراء",
+        "take_back": "استرجاع",
+        "price_required": "سعر البيع مطلوب",
+        "price_not_number": "يجب أن يكون السعر رقماً فقط"
     },
     "charinfo": {
         "firstname": "ليس",

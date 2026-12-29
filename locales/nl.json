@@ -6,7 +6,9 @@
         "finish_payments": "Je moet dit voertuig afbetalen voordat je het kunt verkopen..",
         "no_space_on_lot": "Er is geen ruimte voor je voertuig op de kavel!",
         "not_in_veh": "Je zit niet in een voertuig!",
-        "not_for_sale": "Dit voertuig is NIET te koop!"
+        "not_for_sale": "Dit voertuig is NIET te koop!",
+        "invalid_price": "Voer een geldige prijs in",
+        "sale_failed": "De verkoop kon niet worden voltooid"
     },
     "menu": {
         "view_contract": "Contract bekijken",
@@ -20,6 +22,7 @@
     "success": {
         "sold_car_for_price": "je hebt je auto verkocht voor $%s",
         "car_up_for_sale": "Je auto is te koop gezet! Prijs - $%s",
+        "listing_removed": "Je advertentie is verwijderd. Er staat al een voertuig met dit kenteken geregistreerd.",
         "vehicle_bought": "Voertuig Gekocht"
     },
     "info": {
@@ -33,6 +36,26 @@
         "are_you_sure": "Weet je zeker dat je je voertuig niet langer wilt verkopen?",
         "yes_no": "[~g~7~w~] - Ja | [~r~8~w~] - Nee",
         "place_vehicle_for_sale": "[~g~E~w~] - Plaats voertuig te koop door eigenaar"
+    },
+    "ui": {
+        "seller_name": "Naam van de verkoper",
+        "bank_account": "Bankrekeningnummer",
+        "phone_number": "Telefoonnummer",
+        "license_plate": "Kenteken van het voertuig",
+        "description_sell": "Voertuigomschrijving, maximaal 500 tekens",
+        "description_buy": "Voertuigomschrijving",
+        "description_placeholder": "Voer hier de omschrijving van je voertuig in",
+        "selling_price": "Verkoopprijs",
+        "price_placeholder": "Voer de voertuigprijs in",
+        "tax": "Belasting",
+        "dealer_cut": "Aandeel van Mosely",
+        "total_yield": "Totale opbrengst",
+        "vehicle_price": "Voertuigprijs",
+        "sell": "Verkopen",
+        "buy": "Kopen",
+        "take_back": "Terugnemen",
+        "price_required": "Verkoopprijs is verplicht",
+        "price_not_number": "De prijs mag alleen een getal zijn"
     },
     "charinfo": {
         "firstname": "niet",

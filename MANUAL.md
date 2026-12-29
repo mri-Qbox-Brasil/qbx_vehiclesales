@@ -59,6 +59,7 @@ CREATE TABLE IF NOT EXISTS `occasion_vehicles` (
   `model` varchar(50) DEFAULT NULL,
   `mods` text DEFAULT NULL,
   `occasionid` varchar(50) DEFAULT NULL,
+  `vehicleId` int(11) DEFAULT NULL,
   PRIMARY KEY (`id`),
   KEY `occasionId` (`occasionid`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
@@ -74,7 +75,7 @@ CREATE TABLE IF NOT EXISTS `occasion_vehicles` (
 | `mods` | JSON com as propriedades do veículo (`lib.getVehicleProperties`), preservadas na venda |
 | `occasionid` | Identificador do anúncio (`OC` + número aleatório) |
 
-Enquanto o veículo está anunciado, a linha correspondente é **removida** de `player_vehicles`. Ela é recriada quando o carro é comprado ou retirado do pátio pelo próprio dono.
+Enquanto o veículo está anunciado, ele continua em `player_vehicles`, só que sem dono. O dono é gravado de novo quando o carro é comprado ou retirado do pátio. A coluna `vehicleId` é criada sozinha em quem já tinha a tabela.
 
 O recurso também lê `vehicle_financing` para bloquear a venda de veículos com financiamento em aberto.
 
@@ -87,6 +88,7 @@ Arquivo: `config/client.lua`.
 | Campo | Tipo | Obrigatório | Descrição |
 |---|---|---|---|
 | `useTarget` | bool | Sim | `true` usa `ox_target` nos carros expostos; `false` usa zonas com Text UI (tecla `E`) |
+| `uiDesign` | string | Sim | Visual do contrato: `paper`, `parchment` ou `tablet` |
 | `zones` | tabela de zonas | Sim | Uma entrada por pátio. A chave é o id interno da zona |
 
 Cada zona aceita:
@@ -212,8 +214,7 @@ qbx_vehiclesales/
 │   ├── ui.js             — lógica do contrato (Vue)
 │   ├── ui.css            — estilos
 │   ├── vue.min.js        — Vue 2 embarcado
-│   ├── logo.svg          — logo do contrato
-│   └── papel.jpg         — textura de fundo do contrato
+│   └── logo.svg          — logo do contrato
 ├── locales/              — traduções (15 idiomas)
 ├── qb-vehiclesales.sql   — tabela occasion_vehicles
 └── fxmanifest.lua

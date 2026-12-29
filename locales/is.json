@@ -4,12 +4,26 @@
         "vehicle_does_not_exist": "Ökutæki er ekki til",
         "not_enough_money": "Þú átt ekki nóg af peningum",
         "finish_payments": "Þú verður að klára að borga af þessu ökutæki, áður en þú getur selt það..",
-        "no_space_on_lot": "Það er ekki pláss fyrir bílinn þinn á lóðinni!"
+        "no_space_on_lot": "Það er ekki pláss fyrir bílinn þinn á lóðinni!",
+        "not_in_veh": "Þú ert ekki í ökutæki!",
+        "not_for_sale": "Þetta ökutæki er EKKI til sölu!",
+        "invalid_price": "Sláðu inn gilt verð",
+        "sale_failed": "Ekki tókst að ljúka sölunni"
+    },
+    "menu": {
+        "view_contract": "Skoða samning",
+        "view_contract_int": "[E] Skoða samning",
+        "sell_vehicle": "Selja ökutæki",
+        "sell_vehicle_help": "Seldu samborgurum þínum ökutækið!",
+        "sell_back": "Selja bílinn til baka!",
+        "sell_back_help": "Seldu bílinn þinn strax til baka á lækkuðu verði!",
+        "interaction": "[E] Selja ökutæki"
     },
     "success": {
         "sold_car_for_price": "Þú hefur selt bílinn þinn fyrir ISK%s",
         "car_up_for_sale": "Bíllinn þinn hefur verið settur á sölu! Verð - ISK%s",
-        "vehicle_bought": "Vehicle Bought"
+        "listing_removed": "Auglýsingin þín var fjarlægð. Ökutæki með þessu númeri er þegar skráð.",
+        "vehicle_bought": "Ökutæki keypt"
     },
     "info": {
         "confirm_cancel": "~g~Y~w~ - Staðfesta / ~r~N~w~ - Afturkalla ~g~",
@@ -22,6 +36,26 @@
         "are_you_sure": "Ertu viss um að þú viljir ekki lengur selja bílinn þinn?",
         "yes_no": "[~g~7~w~] - Já | [~r~8~w~] - Nei",
         "place_vehicle_for_sale": "[~g~E~w~] - Settu ökutæki til sölu af eiganda"
+    },
+    "ui": {
+        "seller_name": "Nafn seljanda",
+        "bank_account": "Bankareikningsnúmer",
+        "phone_number": "Símanúmer",
+        "license_plate": "Skráningarnúmer ökutækis",
+        "description_sell": "Lýsing á ökutæki, hámark 500 stafir",
+        "description_buy": "Lýsing á ökutæki",
+        "description_placeholder": "Skrifaðu lýsingu á ökutækinu hér",
+        "selling_price": "Söluverð",
+        "price_placeholder": "Sláðu inn verð ökutækis",
+        "tax": "Skattur",
+        "dealer_cut": "Hlutur Mosely",
+        "total_yield": "Heildarhagnaður",
+        "vehicle_price": "Verð ökutækis",
+        "sell": "Selja",
+        "buy": "Kaupa",
+        "take_back": "Taka til baka",
+        "price_required": "Söluverð vantar",
+        "price_not_number": "Verð má aðeins vera tölugildi"
     },
     "charinfo": {
         "firstname": "ekki",
