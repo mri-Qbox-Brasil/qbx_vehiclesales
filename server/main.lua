@@ -341,6 +341,11 @@ RegisterNetEvent('qb-occasions:server:buyVehicle', function(vehicleData)
         return
     end
 
+    if listing.seller == player.PlayerData.citizenid then
+        exports.qbx_core:Notify(src, locale('error.sale_failed'), 'error', 3500)
+        return
+    end
+
     if player.PlayerData.money.bank < listing.price then
         exports.qbx_core:Notify(src, locale('error.not_enough_money'), 'error', 3500)
         return

@@ -74,7 +74,7 @@
                 <footer>
                     <button type="button" v-if="showTakeBackOption" class="secondary" @click="takeBack()">{{ labels.takeBack }}</button>
                     <button type="button" v-if="mode==='sellVehicle'" @click="sell(sellPrice)">{{ labels.sell }}</button>
-                    <button type="button" v-if="mode==='buyVehicle'" @click="buy()">{{ labels.buy }}</button>
+                    <button type="button" v-if="mode==='buyVehicle' && !showTakeBackOption" @click="buy()">{{ labels.buy }}</button>
                 </footer>
             </div>
         </div>
