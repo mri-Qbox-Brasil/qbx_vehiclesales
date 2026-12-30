@@ -195,6 +195,10 @@ end
 local function sellMenu()
     local here = lot
     if not here then return end
+    local offer = cache.vehicle and lib.callback.await('mri_vehiclesales:server:buybackOffer', false)
+    local price = offer and lib.math.groupdigits(offer, '.')
+    local help = texts.sell_back_not_yours
+    if offer then help = offer > 0 and texts.sell_back_help:format(price) or texts.sell_back_no_price end
     lib.registerContext({
         id = 'mri_vehiclesales_menu',
         title = here.name,
@@ -214,10 +218,11 @@ local function sellMenu()
             },
             {
                 title = locale('menu.sell_back'),
-                description = texts.sell_back_help,
+                description = help,
+                disabled = not offer or offer <= 0,
                 icon = 'hand-holding-dollar',
                 onSelect = function()
-                    local answer = lib.alertDialog({ header = locale('menu.sell_back'), content = texts.sell_back_confirm, centered = true, cancel = true })
+                    local answer = lib.alertDialog({ header = locale('menu.sell_back'), content = texts.sell_back_confirm:format(price), centered = true, cancel = true })
                     if answer == 'confirm' then TriggerServerEvent('qb-occasions:server:sellVehicleBack') end
                 end,
             },

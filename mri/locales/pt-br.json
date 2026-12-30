@@ -3,8 +3,10 @@
   "game": {
     "returned": "Seu carro voltou para você",
     "delivery_failed": "Não consegui entregar o carro aqui. Ele continua seu: procure na garagem ou no pátio.",
-    "sell_back_help": "A loja paga metade do valor de tabela na hora",
-    "sell_back_confirm": "A loja paga metade do valor de tabela e fica com o carro. Não dá para desfazer.",
+    "sell_back_help": "A loja paga $ %s na hora",
+    "sell_back_confirm": "A loja paga **$ %s** na sua conta do banco e fica com o carro. Não dá para desfazer.",
+    "sell_back_not_yours": "Este carro não está no seu nome",
+    "sell_back_no_price": "A loja não compra este modelo",
     "place_sell": "Ponto de vender",
     "place_delivery": "Ponto de entrega",
     "place_spots": "Vagas",

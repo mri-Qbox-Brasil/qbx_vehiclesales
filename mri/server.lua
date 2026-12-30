@@ -111,6 +111,17 @@ lib.callback.register('mri_vehiclesales:server:hasRoom', function(_, id)
     return lot ~= nil and MySQL.scalar.await('SELECT COUNT(*) FROM occasion_vehicles') < #lot.spots
 end)
 
+-- Same vehicle lookup and same half of the list price as sellVehicleBack in server/main.lua.
+lib.callback.register('mri_vehiclesales:server:buybackOffer', function(src)
+    local player = exports.qbx_core:GetPlayer(src)
+    local vehicle = GetVehiclePedIsIn(GetPlayerPed(src), false)
+    if not player or vehicle == 0 then return end
+    local id = math.tointeger(Entity(vehicle).state.vehicleid) or exports.qbx_vehicles:GetVehicleIdByPlate(qbx.getVehiclePlate(vehicle))
+    local model = id and MySQL.scalar.await('SELECT vehicle FROM player_vehicles WHERE id = ? AND citizenid = ?', { id, player.PlayerData.citizenid })
+    local info = model and exports.qbx_core:GetVehiclesByName()[model]
+    return model and math.floor((tonumber(info and info.price) or 0) * 0.5)
+end)
+
 local function allowed(src)
     return IsPlayerAceAllowed(src, ACE)
 end

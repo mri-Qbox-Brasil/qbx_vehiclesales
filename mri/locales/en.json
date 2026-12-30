@@ -3,8 +3,10 @@
   "game": {
     "returned": "Your car is back with you",
     "delivery_failed": "Could not deliver the car here. It is still yours: look in the garage or the impound.",
-    "sell_back_help": "The lot pays half of the list price right away",
-    "sell_back_confirm": "The lot pays half of the list price and keeps the car. This cannot be undone.",
+    "sell_back_help": "The lot pays $ %s right away",
+    "sell_back_confirm": "The lot pays **$ %s** into your bank account and keeps the car. This cannot be undone.",
+    "sell_back_not_yours": "This car is not in your name",
+    "sell_back_no_price": "The lot does not buy this model",
     "place_sell": "Selling point",
     "place_delivery": "Delivery point",
     "place_spots": "Spots",
