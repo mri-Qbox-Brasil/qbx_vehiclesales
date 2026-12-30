@@ -116,11 +116,17 @@ local function allowed(src)
 end
 
 local function answer()
-    local rows = MySQL.query.await([[
-        SELECT ov.id, ov.price, ov.plate, ov.model, ov.description, ov.vehicleId,
-            JSON_VALUE(p.charinfo, '$.firstname') AS firstname, JSON_VALUE(p.charinfo, '$.lastname') AS lastname
-        FROM occasion_vehicles ov LEFT JOIN players p ON p.citizenid = ov.seller ORDER BY ov.id DESC
-    ]])
+    -- Two queries: joining fails when the tables have different collations.
+    local rows = MySQL.query.await('SELECT id, seller, price, plate, model, description FROM occasion_vehicles ORDER BY id DESC')
+    local sellers, names = {}, {}
+    for i = 1, #rows do sellers[i] = rows[i].seller end
+    if #sellers > 0 then
+        local players = MySQL.query.await('SELECT citizenid, charinfo FROM players WHERE citizenid IN (?)', { sellers })
+        for i = 1, #players do
+            local info = json.decode(players[i].charinfo) or {}
+            names[players[i].citizenid] = ('%s %s'):format(info.firstname or '', info.lastname or '')
+        end
+    end
     local vehicles = exports.qbx_core:GetVehiclesByName()
     local listings = {}
     for i = 1, #rows do
@@ -133,7 +139,7 @@ local function answer()
             model = row.model,
             description = row.description or '',
             label = info and (('%s %s'):format(info.brand or '', info.name or row.model)):match('^%s*(.-)%s*$') or row.model,
-            seller = row.firstname and ('%s %s'):format(row.firstname, row.lastname or '') or '',
+            seller = names[row.seller] or '',
         }
     end
     return { ok = true, settings = settings, listings = listings }
@@ -191,12 +197,13 @@ end)
 -- The car goes back to the seller, in its last garage, or in the impound if it never had one.
 admin('returnListing', function(src, data)
     local id = type(data) == 'table' and math.tointeger(data.id)
-    local row = id and MySQL.single.await('SELECT ov.id, ov.seller, ov.vehicleId, ov.plate, p.license FROM occasion_vehicles ov LEFT JOIN players p ON p.citizenid = ov.seller WHERE ov.id = ?', { id })
+    local row = id and MySQL.single.await('SELECT id, seller, vehicleId, plate FROM occasion_vehicles WHERE id = ?', { id })
     if not row then return 'gone' end
     if not row.vehicleId then return 'old_listing' end
-    if not row.license then return 'no_seller' end
+    local license = MySQL.scalar.await('SELECT license FROM players WHERE citizenid = ?', { row.seller })
+    if not license then return 'no_seller' end
     local changed = MySQL.update.await('UPDATE player_vehicles SET citizenid = ?, license = ?, state = IF(garage IS NULL, 0, ?) WHERE id = ? AND citizenid IS NULL AND state = ?',
-        { row.seller, row.license, GARAGED_STATE, row.vehicleId, LISTED_STATE })
+        { row.seller, license, GARAGED_STATE, row.vehicleId, LISTED_STATE })
     if changed == 0 then return 'gone' end
     MySQL.update.await('DELETE FROM occasion_vehicles WHERE id = ?', { id })
     TriggerClientEvent('qb-occasion:client:refreshVehicles', -1)
