@@ -83,7 +83,13 @@ O recurso também lê `vehicle_financing` para bloquear a venda de veículos com
 
 ## Configuração
 
-Arquivo: `config/client.lua`.
+No jogo, pelo mri_Qadmin, aba **Carros usados** (permissão `command.adminvehiclesales`). Tudo vale na hora:
+
+- **Anúncios**: carros à venda, com busca. **Devolver ao dono** tira o anúncio e guarda o carro na garagem de quem anunciou.
+- **Lojas**: criar, renomear e excluir lojas, e marcar no mundo o ponto de vender, o de entrega e as vagas. Os mesmos anúncios aparecem em todas as lojas.
+- **Ajustes**: aparência do contrato, retirada com câmera, olhinho ou tecla `E`, e lojas no mapa.
+
+O arquivo `config/client.lua` traz só os valores iniciais. Depois do primeiro salvamento no painel, vale o que está salvo.
 
 | Campo | Tipo | Obrigatório | Descrição |
 |---|---|---|---|
@@ -98,10 +104,9 @@ Cada zona aceita:
 | `businessName` | string | Sim | Nome exibido no topo do contrato e do menu |
 | `sellVehicle` | vec4 | Sim | Ponto de atendimento: chegue de carro e pressione `E` para abrir o menu de venda |
 | `buyVehicle` | vec4 | Sim | Onde o veículo comprado (ou retirado) é entregue |
-| `polyzone` | array de vec3 | Sim | Perímetro do pátio. Os carros anunciados só são spawnados quando o jogador entra nele |
 | `vehicleSpots` | array de vec4 | Sim | Vagas de exposição. **O número de vagas é o limite de anúncios simultâneos** — com todas ocupadas, novos anúncios são recusados |
 
-A zona padrão (`sandyOccasions`) fica em Sandy Shores, com 25 vagas.
+A zona padrão (`sandyOccasions`) fica na Route 68, em Harmony, com 25 vagas.
 
 ---
 
@@ -109,9 +114,9 @@ A zona padrão (`sandyOccasions`) fica em Sandy Shores, com 25 vagas.
 
 **Anunciar** — dirija o próprio veículo até `sellVehicle`, pressione `E` e escolha "vender veículo". O servidor confirma que o carro está no seu nome e sem financiamento em aberto. Preencha preço e descrição no contrato NUI; o veículo some do seu garage e passa a ocupar uma vaga do pátio.
 
-**Comprar** — entre no pátio, interaja com um carro exposto (target ou `E`) para abrir o contrato com os dados do vendedor, a descrição e o preço. Confirmando, o valor sai do seu banco e o veículo é entregue em `buyVehicle`, com as modificações preservadas.
+**Comprar** — entre no pátio, interaja com um carro exposto (target ou `E`) para abrir o contrato com os dados do vendedor, a descrição e o preço. Confirmando, o valor sai do seu banco e a câmera vai até o carro, o personagem entra pela porta e sai dirigindo da própria vaga, com as modificações preservadas. Com a retirada com câmera desligada, ou se o carro não estiver à vista, a entrega é em `buyVehicle`.
 
-**Retirar o próprio anúncio** — se você abrir o contrato de um carro que **você mesmo** anunciou, o botão de retirada aparece: o anúncio é apagado e o veículo volta para o seu garage, entregue em `buyVehicle`.
+**Retirar o próprio anúncio** — se você abrir o contrato de um carro que **você mesmo** anunciou, o botão de retirada aparece: o anúncio é apagado e você sai com o carro da própria vaga, com a mesma câmera da compra.
 
 **Vender de volta à concessionária** — no ponto de atendimento, a opção "vender de volta" paga 50% do valor de tabela do modelo e deleta o veículo. Também exige que o carro esteja no seu nome e sem financiamento.
 
@@ -135,7 +140,7 @@ A diferença de 23% na venda entre jogadores é retida pela casa. Esses percentu
 
 ### ox_target
 
-Com `useTarget = true`, cada carro exposto ganha a opção "ver contrato". Com `false`, o recurso cria uma `lib.zones.box` por vaga e usa Text UI com a tecla `E`. O ponto de atendimento (`sellVehicle`) sempre usa zona + `E`, independente da flag.
+Com `useTarget = true`, cada carro exposto ganha a opção "ver contrato". Com `false`, o contrato abre com a tecla `E` perto do carro. O ponto de atendimento (`sellVehicle`) sempre usa zona + `E`, independente da flag.
 
 ### qb-phone
 
@@ -204,7 +209,8 @@ setr ox:locale "pt-br"
 ```
 qbx_vehiclesales/
 ├── client/
-│   └── main.lua          — zonas do pátio, spawn dos carros expostos, contratos NUI, menu
+│   └── main.lua          (original, não carregado: ver mri/README.md)
+├── mri/                  (cliente, cena com câmera, painel e ajustes)
 ├── server/
 │   └── main.lua          — CRUD de occasion_vehicles, compra/venda, repasse ao vendedor, logs
 ├── config/

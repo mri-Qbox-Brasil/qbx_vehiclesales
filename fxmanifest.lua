@@ -3,7 +3,7 @@ game 'gta5'
 
 description 'qbx_vehiclesales'
 repository 'https://github.com/Qbox-project/qbx_vehiclesales'
-version '1.1.0'
+version '1.2.0'
 
 ox_lib 'locale'
 
@@ -14,12 +14,14 @@ shared_scripts {
 
 client_scripts {
     '@qbx_core/modules/playerdata.lua',
-    'client/main.lua'
+    'mri/client/main.lua',
+    'mri/client/panel.lua',
 }
 
 server_scripts {
     '@oxmysql/lib/MySQL.lua',
-    'server/main.lua'
+    'server/main.lua',
+    'mri/server.lua',
 }
 
 ui_page 'html/ui.html'
@@ -31,7 +33,10 @@ files {
     'html/ui.css',
     'html/ui.html',
     'html/vue.min.js',
-    'html/ui.js'
+    'html/ui.js',
+    'mri/client/*.lua',
+    'mri/locales/*.json',
+    'mri/html/**/*',
 }
 
 lua54 'yes'
